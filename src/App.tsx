@@ -200,7 +200,7 @@ function App() {
         <section className="operations-section">
           <div className="page-container operations-layout">
             <div className="operations-image">
-              <img src="/operations-board.png" alt="Arugya appointments dashboard" />
+              <img src="/dashbaord.jpeg" alt="Arugya appointments dashboard" />
             </div>
 
             <div className="operations-copy">
