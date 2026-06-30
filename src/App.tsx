@@ -1,333 +1,236 @@
 import './App.css'
-import type { ReactNode } from 'react'
 import {
+  AtSign,
   ArrowRight,
   Bell,
-  CalendarDays,
+  BriefcaseBusiness,
   ChevronDown,
   ChevronRight,
-  ClipboardList,
-  Flower2,
   Headphones,
-  Leaf,
-  Mountain,
-  Orbit,
+  Play,
   Rocket,
-  ShieldCheck,
   Smartphone,
   Star,
-  SunMedium,
-  Users,
+  UserRound,
+  UserRoundCheck,
   Zap,
 } from 'lucide-react'
 
-type Feature = {
-  title: string
-  description: string
-  icon: ReactNode
-}
-
-type Testimonial = {
-  quote: string
-  author: string
-  role: string
-}
-
-const brands = [
-  {
-    name: ['TRANQUIL', 'WELLNESS'],
-    icon: <Flower2 size={18} strokeWidth={1.7} />,
-  },
-  {
-    name: ['SERENE', 'RETREAT'],
-    icon: <LotusMark />,
-  },
-  {
-    name: ['HIMALAYAN', 'WELLNESS'],
-    icon: <Mountain size={18} strokeWidth={1.7} />,
-  },
-  {
-    name: ['THE WELLNESS', 'STUDIO'],
-    icon: <SunMedium size={18} strokeWidth={1.7} />,
-  },
-  {
-    name: ['AYURVEDA', 'HAVEN'],
-    icon: <Leaf size={18} strokeWidth={1.7} />,
-  },
-  {
-    name: ['BLISS', 'WELLNESS'],
-    icon: <Orbit size={18} strokeWidth={1.7} />,
-  },
-]
-
-const features: Feature[] = [
+const features = [
   {
     title: 'Bookings',
     description: 'Smart scheduling that fills your calendar.',
-    icon: (
-      <FeatureArt tone="purple" badge="$" badgeTone="gold">
-        <CalendarDays className="landing-feature-glyph landing-feature-glyph--purple" />
-      </FeatureArt>
-    ),
+    image: '/feature-bookings.png',
   },
   {
     title: 'Clients',
     description: 'Keep every client relationship personal.',
-    icon: (
-      <FeatureArt tone="coral" badge="❤" badgeTone="coral">
-        <Users className="landing-feature-glyph landing-feature-glyph--coral" />
-      </FeatureArt>
-    ),
+    image: '/feature-clients.png',
   },
   {
     title: 'Billing',
     description: 'Fast billing, secure payments, clear reports.',
-    icon: (
-      <FeatureArt tone="green" badge="$" badgeTone="gold">
-        <ClipboardList className="landing-feature-glyph landing-feature-glyph--green" />
-      </FeatureArt>
-    ),
+    image: '/feature-billing.png',
   },
   {
     title: 'Staff',
     description: 'Empower your team. Track what matters.',
-    icon: (
-      <FeatureArt tone="blue" badge="★" badgeTone="gold">
-        <Users className="landing-feature-glyph landing-feature-glyph--blue" />
-      </FeatureArt>
-    ),
+    image: '/feature-staff.png',
   },
 ]
 
-const testimonials: Testimonial[] = [
+const testimonials = [
   {
     quote:
       'Arugya has simplified our day-to-day so much. Bookings are up, no-shows are down, and our team is happier.',
     author: 'Anita Shrestha',
     role: 'Founder, Tranquil Wellness',
+    avatar: '/avatar-anita.png',
   },
   {
     quote:
       'The system is so intuitive. We save up to 2 hours every day with the reports and billing.',
     author: 'Bikram Thapa',
     role: 'Owner, Himalayan Wellness',
+    avatar: '/avatar-bikram.png',
   },
   {
     quote:
       "Reports and insights help us make better decisions. It's like having a co-pilot for our business.",
     author: 'Sabina Karki',
     role: 'Director, Serene Retreat',
+    avatar: '/avatar-sabina.png',
   },
-]
-
-const navItems = [
-  { label: 'Product', dropdown: true },
-  { label: 'Pricing', dropdown: false },
-  { label: 'Resources', dropdown: true },
-  { label: 'About', dropdown: false },
 ]
 
 function App() {
   return (
-    <div className="landing-shell">
-      <section className="landing-hero">
-        <div className="landing-hero-glow landing-hero-glow--top" />
-        <div className="landing-hero-glow landing-hero-glow--bottom" />
-        <div className="landing-container">
-          <header className="landing-header">
-            <div className="landing-brand">
-              <img className="landing-brand-logo" src="/logo-white.png" alt="Arugya logo" />
-              <div className="landing-brand-copy">
-                <div className="landing-brand-name">arugya</div>
-                <div className="landing-brand-tag">Modern Wellness</div>
-              </div>
-            </div>
+    <div className="landing-page">
+      <section className="hero-section">
+        <div className="hero-orb hero-orb-one" />
+        <div className="hero-orb hero-orb-two" />
 
-            <nav className="landing-nav" aria-label="Primary">
-              {navItems.map((item) => (
-                <a key={item.label} className="landing-nav-link" href="#0">
-                  {item.label}
-                  {item.dropdown ? <ChevronDown size={14} /> : null}
-                </a>
-              ))}
+        <div className="page-container">
+          <header className="topbar">
+            <a className="brand-link" href="#top" aria-label="Arugya home">
+              <img src="/logo-light.png" alt="Arugya Modern Wellness" />
+            </a>
+
+            <nav className="desktop-nav" aria-label="Primary navigation">
+              <a href="#features">
+                Product <ChevronDown size={12} strokeWidth={2} />
+              </a>
+              <a href="#pricing">Pricing</a>
+              <a href="#resources">
+                Resources <ChevronDown size={12} strokeWidth={2} />
+              </a>
+              <a href="#about">About</a>
             </nav>
 
-            <div className="landing-header-actions">
-              <a className="landing-login" href="#0">
+            <div className="topbar-actions">
+              <a className="login-link" href="#login">
                 Log In
               </a>
-              <a className="landing-button landing-button--primary" href="#0">
+              <a className="button button-primary button-header" href="#setup">
                 Get Free Setup
               </a>
             </div>
           </header>
 
-          <div className="landing-hero-grid">
-            <div className="landing-hero-copy">
+          <div className="hero-layout" id="top">
+            <div className="hero-content">
               <h1>
                 Wellness,
                 <span> beautifully run.</span>
               </h1>
-              <p className="landing-hero-lead">
-                Bookings, clients, billing, and staff - in one calm system for modern
-                wellness businesses.
-              </p>
-              <p className="landing-hero-subcopy">Designed to make every day simpler.</p>
 
-              <div className="landing-rating">
-                <div className="landing-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} size={16} fill="currentColor" />
+              <p className="hero-lead">
+                Bookings, clients, billing, and staff — in one calm system for modern wellness
+                businesses.
+              </p>
+              <p className="hero-note">Designed to make every day simpler.</p>
+
+              <div className="rating-row">
+                <div className="stars" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((star) => (
+                    <Star key={star} size={17} fill="currentColor" strokeWidth={0} />
                   ))}
                 </div>
                 <span>Rated 4.9/5 by wellness business owners</span>
               </div>
 
-              <div className="landing-cta-row">
-                <a className="landing-button landing-button--primary landing-button--large" href="#0">
+              <div className="hero-buttons">
+                <a className="button button-primary button-large" href="#setup">
                   Get Free Setup
                 </a>
-                <a className="landing-button landing-button--ghost landing-button--large" href="#0">
+                <a className="button button-outline-light button-large" href="#demo">
                   Book a Demo
                 </a>
               </div>
 
-              <div className="landing-proof-row">
-                <div className="landing-proof-item">
-                  <Headphones size={18} />
+              <div className="hero-proof">
+                <div>
+                  <Headphones size={19} strokeWidth={1.8} />
                   <span>Free setup support</span>
                 </div>
-                <div className="landing-proof-item">
-                  <Smartphone size={18} />
-                  <span>Free tablet with 1-year plan</span>
+                <div>
+                  <Smartphone size={19} strokeWidth={1.8} />
+                  <span>Free tablet with<br />1-year plan</span>
                 </div>
-                <div className="landing-proof-item">
-                  <ShieldCheck size={18} />
-                  <span>Made for wellness owners</span>
+                <div>
+                  <UserRound size={19} strokeWidth={1.8} />
+                  <span>Made for<br />wellness owners</span>
                 </div>
               </div>
             </div>
 
-            <div className="landing-hero-visual" aria-hidden="true">
-              <img className="landing-hero-image" src="/heroimage.png" alt="" />
+            <div className="hero-visual" aria-hidden="true">
+              <img src="/heroimage.png" alt="" />
             </div>
           </div>
         </div>
       </section>
 
-      <main className="landing-main">
-        <section className="landing-trust">
-          <div className="landing-container">
-            <p className="landing-section-kicker">Trusted by modern wellness businesses</p>
-            <div className="landing-brand-row">
-              {brands.map((brand) => (
-                <div key={brand.name.join('-')} className="landing-brand-chip">
-                  {brand.icon}
-                  <span>
-                    <strong>{brand.name[0]}</strong>
-                    <small>{brand.name[1]}</small>
-                  </span>
-                </div>
-              ))}
-            </div>
+      <main>
+        <section className="trust-section">
+          <div className="page-container trust-inner">
+            <p>Trusted by modern wellness businesses</p>
+            <img src="/trusted-brands.png" alt="Trusted wellness business logos" />
           </div>
         </section>
 
-        <section className="landing-features">
-          <div className="landing-container">
-            <h2>Everything you need. Nothing you don&apos;t.</h2>
-            <div className="landing-feature-grid">
+        <section className="feature-section" id="features">
+          <div className="page-container">
+            <h2 className="section-title">Everything you need. Nothing you don’t.</h2>
+
+            <div className="feature-grid">
               {features.map((feature) => (
-                <article key={feature.title} className="landing-feature-card">
-                  <div className="landing-feature-icon">{feature.icon}</div>
+                <article className="feature-card" key={feature.title}>
+                  <div className="feature-image-wrap">
+                    <img src={feature.image} alt="" />
+                  </div>
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
-                  <a href="#0">
-                    Learn more
-                    <ChevronRight size={16} />
+                  <a href="#learn">
+                    Learn more <ChevronRight size={15} strokeWidth={2.2} />
                   </a>
                 </article>
               ))}
             </div>
 
-            <div className="landing-pass-banner">
-              <div className="landing-pass-card">
-                <div className="landing-pass-card-chip" />
-                <div className="landing-pass-card-brand">arugya pass</div>
-                <div className="landing-pass-card-number">1234 5678 9012 3456</div>
+            <div className="pass-banner">
+              <div className="pass-card" aria-hidden="true">
+                <span className="pass-logo">arugya<br /><strong>pass</strong></span>
+                <span className="pass-chip" />
+                <small>1234 5678 9012 3456</small>
               </div>
-              <div className="landing-pass-copy">
+
+              <div className="pass-copy">
                 <h3>Partner with Arugya Pass</h3>
                 <p>Bring in members. Accept Arugya Pass.</p>
               </div>
-              <a className="landing-button landing-button--primary" href="#0">
-                Become a Pass Partner
+
+              <a className="button button-primary pass-button" href="#partner">
+                Become a Pass Partner <ArrowRight size={15} />
               </a>
             </div>
           </div>
         </section>
 
-        <section className="landing-operations">
-          <div className="landing-container landing-operations-grid">
-            <div className="landing-operations-board" aria-hidden="true">
-              <div className="landing-board-header">
-                <div className="landing-board-brand">arugya</div>
-                <strong>Appointments</strong>
-                <button type="button">+ New Appointment</button>
-              </div>
-              <div className="landing-board-table">
-                <div className="landing-board-row landing-board-row--head">
-                  <span>Time</span>
-                  <span>Client</span>
-                  <span>Service</span>
-                  <span>Staff</span>
-                </div>
-                {[
-                  ['10:00 AM', 'Anusha Shrestha', 'Deep Tissue Massage', 'Alex'],
-                  ['11:30 AM', 'Rohan Karki', 'Aromatherapy', 'Sita'],
-                  ['01:00 PM', 'Bina Tamang', 'Yoga Therapy', 'Maya'],
-                  ['03:00 PM', 'Sita Gurung', 'Facial Therapy', 'Laxmi'],
-                  ['04:30 PM', 'Bipin Shakya', 'Body Scrub', 'Kiran'],
-                ].map(([time, client, service, staff]) => (
-                  <div key={time} className="landing-board-row">
-                    <span>{time}</span>
-                    <strong>{client}</strong>
-                    <span>{service}</span>
-                    <span>{staff}</span>
-                  </div>
-                ))}
-              </div>
+        <section className="operations-section">
+          <div className="page-container operations-layout">
+            <div className="operations-image">
+              <img src="/operations-board.png" alt="Arugya appointments dashboard" />
             </div>
 
-            <div className="landing-operations-copy">
-              <h2>
-                Made to calm
-                <br />
-                the front desk.
-              </h2>
-              <div className="landing-benefits">
-                <div className="landing-benefit">
-                  <div className="landing-benefit-icon landing-benefit-icon--purple">
-                    <Bell size={20} />
-                  </div>
+            <div className="operations-copy">
+              <h2>Made to calm<br />the front desk.</h2>
+
+              <div className="benefit-list">
+                <div className="benefit-item">
+                  <span className="benefit-icon benefit-purple">
+                    <Bell size={19} fill="currentColor" strokeWidth={1.4} />
+                  </span>
                   <div>
                     <h3>Fewer no-shows</h3>
                     <p>Automated reminders and confirmations.</p>
                   </div>
                 </div>
-                <div className="landing-benefit">
-                  <div className="landing-benefit-icon landing-benefit-icon--coral">
-                    <ClipboardList size={20} />
-                  </div>
+
+                <div className="benefit-item">
+                  <span className="benefit-icon benefit-coral">
+                    <UserRoundCheck size={19} fill="currentColor" strokeWidth={1.4} />
+                  </span>
                   <div>
                     <h3>Cleaner client records</h3>
                     <p>Complete history. Personal touch.</p>
                   </div>
                 </div>
-                <div className="landing-benefit">
-                  <div className="landing-benefit-icon landing-benefit-icon--green">
-                    <Zap size={20} />
-                  </div>
+
+                <div className="benefit-item">
+                  <span className="benefit-icon benefit-green">
+                    <Zap size={19} fill="currentColor" strokeWidth={1.4} />
+                  </span>
                   <div>
                     <h3>Faster daily operations</h3>
                     <p>Less admin. More time for clients.</p>
@@ -338,22 +241,18 @@ function App() {
           </div>
         </section>
 
-        <section className="landing-testimonials">
-          <div className="landing-container">
-            <h2>Loved by wellness business owners</h2>
-            <div className="landing-testimonial-grid">
+        <section className="testimonial-section">
+          <div className="page-container">
+            <h2 className="testimonial-heading">Loved by wellness business owners</h2>
+
+            <div className="testimonial-grid">
               {testimonials.map((testimonial) => (
-                <article key={testimonial.author} className="landing-testimonial-card">
-                  <div className="landing-quote-mark">“</div>
+                <article className="testimonial-card" key={testimonial.author}>
+                  <span className="quote-mark">“</span>
                   <p>{testimonial.quote}</p>
-                  <div className="landing-testimonial-author">
-                    <div className="landing-avatar" aria-hidden="true">
-                      {testimonial.author
-                        .split(' ')
-                        .map((part) => part[0])
-                        .join('')
-                        .slice(0, 2)}
-                    </div>
+
+                  <div className="testimonial-person">
+                    <img src={testimonial.avatar} alt="" />
                     <div>
                       <strong>{testimonial.author}</strong>
                       <span>{testimonial.role}</span>
@@ -362,8 +261,9 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="landing-dots" aria-hidden="true">
-              <span className="is-active" />
+
+            <div className="slider-dots" aria-hidden="true">
+              <span className="active" />
               <span />
               <span />
             </div>
@@ -371,106 +271,71 @@ function App() {
         </section>
       </main>
 
-      <footer className="landing-footer">
-        <div className="landing-container">
-          <section className="landing-footer-cta">
-            <div className="landing-footer-cta-copy">
-              <div className="landing-footer-rocket">
-                <Rocket size={28} />
-              </div>
-              <h2>
-                The wellness market is moving.
-                <span> Your business should too.</span>
-              </h2>
+      <footer className="site-footer">
+        <div className="page-container">
+          <section className="footer-cta">
+              <div className="footer-cta-copy">
+              <span className="rocket-icon"><Rocket size={22} strokeWidth={2.25} /></span>
+              <h2>The wellness market is moving.<br />Your business should too.</h2>
             </div>
-            <div className="landing-footer-cta-actions">
-              <a className="landing-button landing-button--primary" href="#0">
-                Get Free Setup
-              </a>
-              <a className="landing-button landing-button--ghost-dark" href="#0">
-                Book a Demo
-              </a>
+
+            <div className="footer-cta-actions">
+              <a className="button button-primary" href="#setup">Get Free Setup</a>
+              <a className="button button-outline-light" href="#demo">Book a Demo</a>
             </div>
           </section>
 
-          <div className="landing-footer-grid">
-            <div className="landing-footer-brand">
-              <div className="landing-brand">
-                <img className="landing-brand-logo" src="/logo-white.png" alt="Arugya logo" />
-              </div>
-              <p>(c) 2025 Arugya. All rights reserved.</p>
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <img src="/logo-dark.png" alt="Arugya Modern Wellness" />
+              <p>© 2025 Arugya. All rights reserved.</p>
             </div>
 
-            <div className="landing-footer-links">
+            <div className="footer-column">
               <h3>Product</h3>
-              <a href="#0">Overview</a>
-              <a href="#0">Features</a>
-              <a href="#0">Integrations</a>
-              <a href="#0">What&apos;s New</a>
+              <a href="#overview">Overview</a>
+              <a href="#features">Features</a>
+              <a href="#integrations">Integrations</a>
+              <a href="#new">What’s New</a>
             </div>
 
-            <div className="landing-footer-links">
+            <div className="footer-column">
               <h3>Resources</h3>
-              <a href="#0">Help Center</a>
-              <a href="#0">Guides</a>
-              <a href="#0">Webinars</a>
-              <a href="#0">Blog</a>
+              <a href="#help">Help Center</a>
+              <a href="#guides">Guides</a>
+              <a href="#webinars">Webinars</a>
+              <a href="#blog">Blog</a>
             </div>
 
-            <div className="landing-footer-links">
+            <div className="footer-column">
               <h3>Company</h3>
-              <a href="#0">About Us</a>
-              <a href="#0">Careers</a>
-              <a href="#0">Partner Program</a>
-              <a href="#0">Contact Us</a>
+              <a href="#about">About Us</a>
+              <a href="#careers">Careers</a>
+              <a href="#partner">Partner Program</a>
+              <a href="#contact">Contact Us</a>
             </div>
 
-            <div className="landing-footer-newsletter">
+            <div className="footer-newsletter">
               <h3>Stay in the loop</h3>
               <p>Get product updates and wellness insights straight to your inbox.</p>
-              <form className="landing-newsletter-form">
-                <input type="email" placeholder="Enter your email" aria-label="Email address" />
-                <button type="submit" aria-label="Submit">
+              <form onSubmit={(event) => event.preventDefault()}>
+                <input type="email" aria-label="Email address" placeholder="Enter your email" />
+                <button type="submit" aria-label="Join newsletter">
                   <ArrowRight size={16} />
                 </button>
               </form>
+
+              <div className="socials">
+                <a href="#instagram" aria-label="Instagram"><AtSign size={14} /></a>
+                <a href="#facebook" aria-label="Facebook"><Zap size={14} /></a>
+                <a href="#linkedin" aria-label="LinkedIn"><BriefcaseBusiness size={14} /></a>
+                <a href="#youtube" aria-label="YouTube"><Play size={14} /></a>
+              </div>
             </div>
           </div>
         </div>
       </footer>
     </div>
-  )
-}
-
-function LotusMark() {
-  return (
-    <span className="landing-lotus-mark" aria-hidden="true">
-      <span className="landing-lotus-petal landing-lotus-petal--left" />
-      <span className="landing-lotus-petal landing-lotus-petal--center" />
-      <span className="landing-lotus-petal landing-lotus-petal--right" />
-      <span className="landing-lotus-base" />
-    </span>
-  )
-}
-
-function FeatureArt({
-  children,
-  tone,
-  badge,
-  badgeTone,
-}: {
-  children: ReactNode
-  tone: 'purple' | 'coral' | 'green' | 'blue'
-  badge: string
-  badgeTone: 'gold' | 'coral'
-}) {
-  return (
-    <span className={`landing-feature-art landing-feature-art--${tone}`} aria-hidden="true">
-      <span className="landing-feature-art-main">{children}</span>
-      <span className={`landing-feature-art-badge landing-feature-art-badge--${badgeTone}`}>
-        {badge}
-      </span>
-    </span>
   )
 }
 
